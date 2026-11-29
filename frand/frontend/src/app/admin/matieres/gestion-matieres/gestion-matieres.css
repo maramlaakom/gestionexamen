@@ -1,0 +1,189 @@
+
+.container {
+  padding: 30px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+h1 {
+  color: #1e293b;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #64748b;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+/* Bouton Ajouter */
+
+.btn-ajouter {
+  display: inline-block;
+  background-color: #1e90ff;
+  color: white;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.btn-ajouter:hover {
+  background-color: #1876d1;
+}
+
+/* Recherche */
+
+.recherche {
+  margin: 20px 0;
+}
+
+.recherche input {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* Sélection multiple */
+
+.actions-selection {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+  color: #475569;
+}
+
+/* Bouton suppression multiple */
+
+.btn-supprimer-multiple {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 9px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn-supprimer-multiple:hover {
+  background-color: #fecaca;
+}
+
+.btn-supprimer-multiple:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tableau */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background-color: #eaf4ff;
+}
+
+th {
+  color: #1e293b;
+  padding: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #dbeafe;
+}
+
+td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #475569;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Checkboxes */
+
+td input[type="checkbox"],
+th input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+/* Boutons Modifier et Supprimer */
+
+.btn-modifier,
+.btn-supprimer {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Modifier - Bleu */
+
+.btn-modifier {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.btn-modifier:hover {
+  background-color: #bfdbfe;
+}
+
+/* Supprimer - Rouge */
+
+.btn-supprimer {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-supprimer:hover {
+  background-color: #fecaca;
+}
+
+/* Ligne vide */
+
+.vide {
+  text-align: center;
+  padding: 25px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  table {
+    min-width: 850px;
+  }
+}

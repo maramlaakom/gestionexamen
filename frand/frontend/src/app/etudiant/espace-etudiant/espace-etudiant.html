@@ -1,0 +1,83 @@
+<div class="page">
+
+  <div class="entete">
+    <div>
+      <h1>Espace Étudiant</h1>
+
+      @if (etudiant) {
+        <p class="classe">
+          Bienvenue {{ etudiant.prenom }} {{ etudiant.nom }}
+        </p>
+        <p class="classe">
+          Classe : {{ etudiant.classeNom }}
+        </p>
+      }
+    </div>
+
+    <button class="deconnexion" (click)="seDeconnecter()">
+      Déconnexion
+    </button>
+  </div>
+
+  <h2>Mes examens et mes affectations</h2>
+
+  @if (chargement()) {
+    <p class="chargement">Chargement de vos examens...</p>
+  } @else if (erreur()) {
+    <p class="erreur">{{ erreur() }}</p>
+  } @else {
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Matière</th>
+            <th>Date</th>
+            <th>Heure début</th>
+            <th>Heure fin</th>
+            <th>Ma salle</th>
+            <th>Ma place</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (e of examens(); track e.examenId) {
+            <tr>
+              <td class="matiere">{{ e.matiere }}</td>
+
+              <td class="date">{{ formaterDate(e.dateExamen) }}</td>
+
+              <td>{{ heure(e.heureDebut) }}</td>
+
+              <td>{{ heure(e.heureFin) }}</td>
+
+              <td>
+                @if (e.salle) {
+                  <span class="salle">{{ e.salle }}</span>
+                } @else {
+                  <span class="attente">À confirmer</span>
+                }
+              </td>
+
+              <td>
+                @if (e.place !== null) {
+                  <span class="place">{{ e.place }}</span>
+                } @else {
+                  <span class="attente">À confirmer</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="vide">
+                Aucun examen n'est planifié pour votre classe pour le moment.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+  }
+
+</div>

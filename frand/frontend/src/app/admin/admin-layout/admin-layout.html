@@ -1,0 +1,51 @@
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+
+    <div class="sidebar-logo">
+      <h2>Gestion Examens</h2>
+    </div>
+
+    <nav class="sidebar-menu">
+
+      <a routerLink="/admin/dashboard" routerLinkActive="active">
+        Tableau de bord
+      </a>
+       <a routerLink="/admin/comptes" routerLinkActive="active">
+        Comptes & validation
+      </a>
+     
+
+      <a routerLink="/admin/classes" routerLinkActive="active">
+        Gestion des classes
+      </a>
+
+      <a routerLink="/admin/matieres" routerLinkActive="active">
+        Gestion des matières
+      </a>
+
+      <a routerLink="/admin/examens" routerLinkActive="active">
+        Gestion des examens
+      </a>
+
+      <a routerLink="/admin/salles" routerLinkActive="active">
+        Gestion des salles
+      </a>
+
+    </nav>
+
+    <div class="sidebar-footer">
+      <a routerLink="/admin-login">
+        Déconnexion
+      </a>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <router-outlet></router-outlet>
+
+  </main>
+
+</div>

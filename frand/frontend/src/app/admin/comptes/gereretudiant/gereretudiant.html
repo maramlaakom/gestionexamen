@@ -1,0 +1,96 @@
+
+<div class="container">
+
+  <app-admin-tabs />
+
+  <a class="btn-ajouter" routerLink="/admin/ajouteretudiant">
+    + Ajouter un étudiant
+  </a>
+
+  <!-- Recherche -->
+  <div class="recherche">
+    <input
+      type="text"
+      placeholder="Rechercher par nom, prénom, email, inscription ou classe..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)">
+  </div>
+
+  <!-- Sélection multiple -->
+  <div class="actions-selection">
+    <span>{{ selectedIds().length }} étudiant(s) sélectionné(s)</span>
+
+    <button
+      type="button"
+      class="btn-supprimer"
+      [disabled]="selectedIds().length === 0"
+      (click)="supprimerEtudiantsSelectionnes()">
+      Supprimer les étudiants sélectionnés
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              [checked]="tousSelectionnes()"
+              (change)="selectionnerTous($any($event.target).checked)">
+          </th>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>N° inscription</th>
+          <th>Classe</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let etu of etudiantsFiltres()">
+          <td>
+            <input
+              type="checkbox"
+              [checked]="estSelectionne(etu.id!)"
+              (change)="toggleSelection(etu.id!, $any($event.target).checked)">
+          </td>
+
+          <td>{{ etu.id }}</td>
+          <td>{{ etu.nom || 'Nom non renseigné' }}</td>
+          <td>{{ etu.prenom || 'Prénom non renseigné' }}</td>
+          <td>{{ etu.email || 'Email non renseigné' }}</td>
+          <td>{{ etu.numeroInscription ?? '-' }}</td>
+          <td>{{ etu.classe?.nom || '-' }}</td>
+
+          <td>
+            <button
+              type="button"
+              class="btn-modifier"
+              [routerLink]="['/admin/modifieretudiant', etu.id]">
+              Modifier
+            </button>
+
+            <button
+              type="button"
+              class="btn-supprimer"
+              (click)="supprimerEtudiant(etu.id!)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="etudiantsFiltres().length === 0">
+          <td colspan="8" class="vide">
+            Aucun étudiant trouvé.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+
+</div>

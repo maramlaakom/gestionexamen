@@ -1,0 +1,146 @@
+<div class="page">
+  <div class="card">
+
+    <a routerLink="/etudiant-login" class="back-link">← Retour à la connexion</a>
+
+    <h1>Créer mon compte</h1>
+    <p class="subtitle">
+      Remplissez le formulaire. L'administrateur validera votre demande avant votre première connexion.
+    </p>
+
+    @if (succes()) {
+
+      <div class="succes" role="status">{{ succes() }}</div>
+
+      <a routerLink="/etudiant-login" class="btn">Aller à la connexion</a>
+
+    } @else {
+
+      <form (ngSubmit)="sinscrire()">
+
+        <div class="row">
+          <div class="form-group">
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom" autocomplete="family-name" [(ngModel)]="nom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="prenom">Prénom</label>
+            <input type="text" id="prenom" name="prenom" autocomplete="given-name" [(ngModel)]="prenom" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="prenom.nom@exemple.tn"
+            [(ngModel)]="email"
+            required
+          >
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="niveau">Niveau</label>
+            <select
+              id="niveau"
+              name="niveau"
+              [ngModel]="niveau"
+              (ngModelChange)="choisirNiveau($event)"
+              required
+            >
+              <option value="" disabled>Choisir</option>
+              @for (n of niveaux; track n) {
+                <option [value]="n">{{ n }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="departement">Département</label>
+            <select
+              id="departement"
+              name="departement"
+              [ngModel]="departement"
+              (ngModelChange)="choisirDepartement($event)"
+              [disabled]="!niveau"
+              required
+            >
+              <option value="" disabled>Choisir</option>
+              @for (d of departements; track d) {
+                <option [value]="d">{{ d }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="classe">Classe</label>
+            <select
+              id="classe"
+              name="classe"
+              [(ngModel)]="classeId"
+              [disabled]="!departement"
+              required
+            >
+              <option [ngValue]="null" disabled>Choisir</option>
+              @for (c of classesFiltrees; track c.id) {
+                <option [ngValue]="c.id">{{ c.nom }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="numero">Numéro d'inscription</label>
+            <input type="number" id="numero" name="numero" min="1" [(ngModel)]="numeroInscription" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="motDePasse">Mot de passe</label>
+          <input
+            type="password"
+            id="motDePasse"
+            name="motDePasse"
+            autocomplete="new-password"
+            [(ngModel)]="motDePasse"
+            required
+          >
+          <span class="hint">6 caractères minimum.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmation">Confirmer le mot de passe</label>
+          <input
+            type="password"
+            id="confirmation"
+            name="confirmation"
+            autocomplete="new-password"
+            [(ngModel)]="confirmation"
+            required
+          >
+        </div>
+
+        @if (erreur()) {
+          <div class="erreur" role="alert">{{ erreur() }}</div>
+        }
+
+        <button type="submit" class="btn" [disabled]="chargement()">
+          {{ chargement() ? 'Envoi en cours...' : 'Envoyer ma demande' }}
+        </button>
+
+      </form>
+
+      <p class="bas">
+        Vous avez déjà un compte ?
+        <a routerLink="/etudiant-login" class="lien">Se connecter</a>
+      </p>
+    }
+
+  </div>
+</div>

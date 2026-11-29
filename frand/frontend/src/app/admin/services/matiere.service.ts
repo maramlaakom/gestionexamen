@@ -1,0 +1,37 @@
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+
+export interface Matiere {
+  id?: number;
+  nom: string;
+  semestre: string;
+  cofficient: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class MatiereService {
+
+  private apiUrl = 'http://localhost:8081/api/matieres';
+
+  constructor(private http: HttpClient) {}
+
+  afficherMatieres(): Observable<Matiere[]> {
+    return this.http.get<Matiere[]>(this.apiUrl);
+  }
+
+  ajouterMatiere(matiere: Matiere): Observable<Matiere> {
+    return this.http.post<Matiere>(this.apiUrl, matiere);
+  }
+
+  modifierMatiere(id: number, matiere: Matiere): Observable<Matiere> {
+    return this.http.put<Matiere>(`${this.apiUrl}/${id}`, matiere);
+  }
+
+  supprimerMatiere(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  }
+}

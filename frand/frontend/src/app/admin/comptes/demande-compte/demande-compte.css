@@ -1,0 +1,164 @@
+
+.container {
+  padding: 30px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Titre */
+.page-header {
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+
+h1 {
+  color: #1e293b;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #64748b;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+/* Recherche */
+.recherche {
+  margin: 20px 0;
+}
+
+.recherche input {
+  width: 100%;
+  max-width: 450px;
+  padding: 12px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background-color: white;
+  box-sizing: border-box;
+  transition: 0.2s;
+}
+
+.recherche input:focus {
+  border-color: #1e90ff;
+  box-shadow: 0 0 0 3px rgba(30, 144, 255, 0.12);
+}
+
+/* Conteneur du tableau */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Tableau */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background-color: #eaf4ff;
+}
+
+th {
+  color: #1e293b;
+  padding: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid #dbeafe;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #e5e7eb;
+  color: #475569;
+}
+
+tbody tr {
+  transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Boutons Actions */
+.actions {
+  white-space: nowrap;
+}
+
+.btn-accepter,
+.btn-supprimer {
+  border: none;
+  padding: 9px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 3px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+/* Accepter */
+.btn-accepter {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.btn-accepter:hover {
+  background-color: #bbf7d0;
+}
+
+/* Refuser */
+.btn-supprimer {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.btn-supprimer:hover {
+  background-color: #fecaca;
+}
+
+/* Aucun résultat */
+.vide {
+  text-align: center;
+  padding: 30px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .recherche input {
+    max-width: 100%;
+  }
+
+  table {
+    min-width: 850px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+  }
+
+  .btn-accepter,
+  .btn-supprimer {
+    padding: 8px 10px;
+  }
+}

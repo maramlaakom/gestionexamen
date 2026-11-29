@@ -1,0 +1,98 @@
+
+<div class="container">
+
+  <h1>Gestion des salles</h1>
+
+  <p>Nombre de salles : {{ salles().length }}</p>
+
+  <a class="btn-ajouter" routerLink="/admin/salles/ajouter">
+    + Ajouter une salle
+  </a>
+
+  <!-- Recherche -->
+  <div class="recherche">
+    <input
+      type="text"
+      placeholder="Rechercher par nom, capacité ou ID..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+    />
+  </div>
+
+  <!-- Sélection multiple -->
+  <div class="actions-selection">
+
+    <span>
+      {{ selectedIds().length }} salle(s) sélectionnée(s)
+    </span>
+
+    <button
+      type="button"
+      class="btn-supprimer-multiple"
+      (click)="supprimerSallesSelectionnees()"
+      [disabled]="selectedIds().length === 0">
+      Supprimer la sélection
+    </button>
+
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              [checked]="toutesSelectionnees()"
+              (change)="selectionnerToutes($any($event.target).checked)"
+            />
+          </th>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Capacité</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let s of sallesFiltrees()">
+
+          <td>
+            <input
+              type="checkbox"
+              [checked]="estSelectionnee(s.id!)"
+              (change)="toggleSelection(s.id!, $any($event.target).checked)"
+            />
+          </td>
+
+          <td>{{ s.id }}</td>
+          <td>{{ s.nom || 'Nom non renseigné' }}</td>
+          <td>{{ s.capacite ?? '-' }}</td>
+
+          <td>
+            <button
+              type="button"
+              class="btn-modifier"
+              [routerLink]="['/admin/salles/modifier', s.id]">
+              Modifier
+            </button>
+
+            <button
+              type="button"
+              class="btn-supprimer"
+              (click)="supprimerSalle(s.id!)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="sallesFiltrees().length === 0">
+          <td colspan="5" class="vide">
+            Aucune salle trouvée.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

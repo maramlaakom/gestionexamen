@@ -1,0 +1,106 @@
+
+<div class="container">
+
+  <h1>Liste des matières</h1>
+
+  <p>Nombre de matières : {{ matieres().length }}</p>
+
+  <a class="btn-ajouter" routerLink="/admin/matieres/ajouter">
+    + Ajouter une matière
+  </a>
+
+  <!-- Recherche -->
+  <div class="recherche">
+    <input
+      type="text"
+      placeholder="Rechercher par nom, semestre, coefficient ou ID..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)"
+    />
+  </div>
+
+  <!-- Sélection multiple -->
+  <div class="actions-selection">
+
+    <span>
+      {{ selectedIds().length }} matière(s) sélectionnée(s)
+    </span>
+
+    <button
+      type="button"
+      class="btn-supprimer-multiple"
+      (click)="supprimerMatieresSelectionnees()"
+      [disabled]="selectedIds().length === 0">
+      Supprimer la sélection
+    </button>
+
+  </div>
+
+  <div class="table-container">
+
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              [checked]="toutesSelectionnees()"
+              (change)="selectionnerToutes($any($event.target).checked)"
+            />
+          </th>
+
+          <th>ID</th>
+          <th>Nom de la matière</th>
+          <th>Semestre</th>
+          <th>Coefficient</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let m of matieresFiltrees()">
+
+          <td>
+            <input
+              type="checkbox"
+              [checked]="estSelectionnee(m.id!)"
+              (change)="toggleSelection(m.id!, $any($event.target).checked)"
+            />
+          </td>
+
+          <td>{{ m.id }}</td>
+          <td>{{ m.nom }}</td>
+          <td>{{ m.semestre }}</td>
+          <td>{{ m.cofficient }}</td>
+
+          <td>
+            <button
+              type="button"
+              class="btn-modifier"
+              [routerLink]="['/admin/matieres/modifier', m.id]">
+              Modifier
+            </button>
+
+            <button
+              type="button"
+              class="btn-supprimer"
+              (click)="supprimerMatiere(m.id!)">
+              Supprimer
+            </button>
+          </td>
+
+        </tr>
+
+        <tr *ngIf="matieresFiltrees().length === 0">
+          <td colspan="6" class="vide">
+            Aucune matière trouvée.
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+
+</div>

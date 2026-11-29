@@ -1,0 +1,80 @@
+```html
+<div class="container">
+
+  <app-admin-tabs />
+
+  <div class="page-header">
+    <div>
+      <h1>Demandes de comptes</h1>
+      <p>Gérer les demandes d'inscription des étudiants</p>
+    </div>
+  </div>
+
+  <!-- Recherche -->
+  <div class="recherche">
+    <input
+      #champ
+      type="search"
+      placeholder="Rechercher par nom, prénom, email, n° inscription ou classe..."
+      aria-label="Rechercher une demande"
+      [value]="recherche()"
+      (input)="recherche.set(champ.value)"
+    >
+  </div>
+
+  <!-- Tableau -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>N° inscription</th>
+          <th>Classe</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (etu of demandesFiltrees(); track etu.id) {
+          <tr>
+            <td>{{ etu.nom }}</td>
+            <td>{{ etu.prenom }}</td>
+            <td>{{ etu.email }}</td>
+            <td>{{ etu.numeroInscription ?? '-' }}</td>
+            <td>{{ etu.classe?.nom || '-' }}</td>
+
+            <td class="actions">
+              <button
+                type="button"
+                class="btn-accepter"
+                (click)="accepter(etu.id!)">
+                Accepter
+              </button>
+
+              <button
+                type="button"
+                class="btn-supprimer"
+                (click)="refuser(etu.id!)">
+                Refuser
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="vide">
+              @if (recherche()) {
+                Aucune demande ne correspond à votre recherche.
+              } @else {
+                Aucune demande en attente.
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+</div>
+```

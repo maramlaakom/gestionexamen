@@ -1,0 +1,16 @@
+<div class="tabs">
+  <a class="tab" routerLink="/admin/demandes" routerLinkActive="active">
+    Demandes Étudiants
+    <span class="badge">{{ nbDemandes() }}</span>
+  </a>
+
+  <a class="tab" routerLink="/admin/etudiants" routerLinkActive="active">
+    Étudiants Validés ({{ nbValides() }})
+  </a>
+
+  <a class="tab" routerLink="/admin/comptes" routerLinkActive="active">
+    Enseignants ({{ nbEnseignants() }})
+  </a>
+
+  
+</div>

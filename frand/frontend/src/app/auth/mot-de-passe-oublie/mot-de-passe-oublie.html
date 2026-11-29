@@ -1,0 +1,50 @@
+<div [class]="'page ' + role">
+  <div class="card">
+
+    <a [routerLink]="loginUrl" class="back-link">← Retour à la connexion</a>
+
+    <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3"/><path d="M17 6l3 3"/><path d="M14 9l2 2"/></svg></div>
+
+    <h1>Mot de passe oublié ?</h1>
+    <p class="subtitle">
+      Espace {{ espace }} : saisissez l'adresse email de votre compte.
+      Nous vous envoyons un lien pour choisir un nouveau mot de passe.
+    </p>
+
+    @if (message()) {
+      <div class="succes" role="status">
+        {{ message() }}
+        <br>Pensez à vérifier vos courriers indésirables. Le lien est valable 30 minutes.
+      </div>
+
+      <a [routerLink]="loginUrl" class="btn btn-lien">Retour à la connexion</a>
+    } @else {
+
+      <form (ngSubmit)="envoyer()">
+
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="prenom.nom@exemple.tn"
+            [(ngModel)]="email"
+            required
+          >
+        </div>
+
+        @if (erreur()) {
+          <div class="erreur" role="alert">{{ erreur() }}</div>
+        }
+
+        <button type="submit" class="btn" [disabled]="chargement()">
+          {{ chargement() ? 'Envoi en cours...' : 'Envoyer le lien' }}
+        </button>
+
+      </form>
+    }
+
+  </div>
+</div>

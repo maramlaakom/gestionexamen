@@ -1,0 +1,116 @@
+<div class="page">
+
+  <!-- ===== Navigation ===== -->
+  <header class="navbar">
+    <a href="#accueil" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+      </span>
+      <span>Exam<span class="accent">Manager</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#fonctionnalites">Fonctionnalités</a>
+      <a href="#fonctionnement">Comment ça marche</a>
+      <a href="#espaces">Espaces</a>
+    </nav>
+
+    <a href="#espaces" class="btn btn-primary btn-sm">Se connecter</a>
+  </header>
+
+  <main>
+
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="accueil">
+
+      <div class="hero-text">
+        <span class="pill"><i class="dot"></i> Plateforme de gestion des examens</span>
+
+        <h1>
+          Planifiez vos examens,<br>
+          <span class="gradient">sans aucun conflit.</span>
+        </h1>
+
+        <p class="lead">
+          Choisissez la matière, la date et les classes : ExamManager propose l'horaire,
+          répartit les étudiants dans les salles, attribue les surveillants
+          et donne à chaque étudiant sa salle et son numéro de place.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#espaces" class="btn btn-primary">Accéder à mon espace →</a>
+          <a href="#fonctionnement" class="btn btn-ghost">Voir comment ça marche</a>
+        </div>
+
+        <ul class="checks">
+          <li>Salles, classes et surveillants jamais en double</li>
+          <li>Capacité des salles toujours respectée</li>
+          <li>Examens entre 08:30 et 18:00</li>
+        </ul>
+      </div>
+
+      <!-- Aperçu de l'espace étudiant -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mock">
+          <div class="mock-bar">
+            <i></i><i></i><i></i>
+            <span>Mon planning d'examens</span>
+          </div>
+
+          <div class="mock-row head">
+            <span>Matière</span><span>Horaire</span><span>Salle</span><span>Place</span>
+          </div>
+
+          <div class="mock-row">
+            <span class="m-name">Développement Web</span>
+            <span>08:30 – 10:30</span>
+            <span><b class="chip">A1</b></span>
+            <span><b class="seat">12</b></span>
+          </div>
+
+          <div class="mock-row">
+            <span class="m-name">Base de données</span>
+            <span>10:30 – 12:00</span>
+            <span><b class="chip">B2</b></span>
+            <span><b class="seat">7</b></span>
+          </div>
+
+          <div class="mock-row">
+            <span class="m-name">Réseaux</span>
+            <span>14:00 – 16:00</span>
+            <span><b class="chip">A3</b></span>
+            <span><b class="seat">21</b></span>
+          </div>
+        </div>
+
+        <div class="float-card fc-1">
+          <span class="fc-icon ok">✓</span>
+          <div><b>Aucun conflit</b><small>Salles &amp; surveillants libres</small></div>
+        </div>
+
+        <div class="float-card fc-2">
+          <span class="fc-icon blue">⏱</span>
+          <div><b>Horaire proposé</b><small>Premier créneau disponible</small></div>
+        </div>
+      </div>
+
+    </section>
+
+    <app-home-sections />
+
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer class="footer" id="apropos">
+    <div class="footer-inner">
+      <a href="#accueil" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+        </span>
+        <span>Exam<span class="accent">Manager</span></span>
+      </a>
+      <p>© 2026 ExamManager · Gestion des examens universitaires. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+</div>

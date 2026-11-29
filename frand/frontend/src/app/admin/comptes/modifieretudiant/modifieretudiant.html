@@ -1,0 +1,81 @@
+<div class="page">
+
+  <div class="container">
+
+    <a class="retour" routerLink="/admin/etudiants">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      Retour aux étudiants
+    </a>
+
+    <h1>Ajouter un étudiant</h1>
+    <p class="sous-titre">Renseignez les informations du compte étudiant.</p>
+
+    <div class="card">
+      <form (ngSubmit)="modifierEtudiant()">
+
+        <div class="grille">
+          <div class="champ">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" placeholder="Ben Salem"
+                   [(ngModel)]="etudiant.nom" autocomplete="family-name">
+          </div>
+
+          <div class="champ">
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" type="text" placeholder="Ahmed"
+                   [(ngModel)]="etudiant.prenom" autocomplete="given-name">
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="ahmed.bensalem@iset.tn"
+                 [(ngModel)]="etudiant.email" autocomplete="email">
+        </div>
+
+        <div class="grille">
+          <div class="champ">
+            <label for="motDePasse">Mot de passe</label>
+            <div class="avec-bouton">
+              <input id="motDePasse" name="motDePasse"
+                     [type]="afficherMotDePasse ? 'text' : 'password'"
+                     placeholder="Mot de passe du compte"
+                     [(ngModel)]="etudiant.motDePasse" autocomplete="new-password">
+              <button type="button" class="voir" (click)="afficherMotDePasse = !afficherMotDePasse">
+                {{ afficherMotDePasse ? 'Masquer' : 'Afficher' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="champ">
+            <label for="numeroInscription">Numéro d'inscription</label>
+            <input id="numeroInscription" name="numeroInscription" type="number" class="mono"
+                   placeholder="20260001"
+                   [(ngModel)]="etudiant.numeroInscription">
+          </div>
+        </div>
+
+        <div class="champ">
+          <label for="classe">Classe</label>
+          <select id="classe" name="classe" [(ngModel)]="classeId">
+            <option [ngValue]="null">-- Choisir une classe --</option>
+            @for (c of classes(); track c.id) {
+              <option [ngValue]="c.id">{{ c.nom }} ({{ c.departement }} - niveau {{ c.niveau }})</option>
+            }
+          </select>
+        </div>
+
+        <div class="boutons">
+          <a class="btn-annuler" routerLink="/admin/etudiants">Annuler</a>
+          <button type="submit" class="btn-enregistrer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>
+            Enregistrer l'étudiant
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+
+</div>

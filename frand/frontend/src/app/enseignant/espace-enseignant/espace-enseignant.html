@@ -1,0 +1,58 @@
+<div class="page">
+
+  <div class="entete">
+    <div>
+      <h1>Espace Enseignant</h1>
+
+      @if (enseignant) {
+        <p class="sous">Bienvenue {{ enseignant.prenom }} {{ enseignant.nom }}</p>
+      }
+    </div>
+
+    <button class="deconnexion" (click)="seDeconnecter()">Déconnexion</button>
+  </div>
+
+  <h2>Mes surveillances</h2>
+
+  @if (chargement()) {
+    <p class="info">Chargement de votre planning...</p>
+  } @else if (erreur()) {
+    <p class="erreur">{{ erreur() }}</p>
+  } @else {
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Matière</th>
+            <th>Date</th>
+            <th>Heure début</th>
+            <th>Heure fin</th>
+            <th>Salle</th>
+            <th>Classe(s)</th>
+            <th>Étudiants</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (s of surveillances(); track $index) {
+            <tr>
+              <td class="matiere">{{ s.matiere }}</td>
+              <td class="date">{{ formaterDate(s.dateExamen) }}</td>
+              <td>{{ heure(s.heureDebut) }}</td>
+              <td>{{ heure(s.heureFin) }}</td>
+              <td><span class="salle">{{ s.salle }}</span></td>
+              <td>{{ s.classe }}</td>
+              <td>{{ s.effectif ?? '-' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="vide">Aucune surveillance ne vous est affectée pour le moment.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</div>

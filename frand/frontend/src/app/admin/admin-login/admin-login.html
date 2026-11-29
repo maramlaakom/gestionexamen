@@ -1,0 +1,57 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <a routerLink="/" class="back-link">← Retour à l'accueil</a>
+
+    <div class="login-icon"></div>
+
+    <h1>Espace Administrateur</h1>
+
+    <p class="subtitle">
+      Connectez-vous pour gerer la plateforme des examens.
+    </p>
+
+    <form (ngSubmit)="seConnecter()">
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="admin@examen.tn"
+          [(ngModel)]="email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input
+          type="password"
+          id="password"
+          name="motDePasse"
+          placeholder="Entrez votre mot de passe"
+          [(ngModel)]="motDePasse"
+          required
+        >
+      </div>
+
+      <a routerLink="/mot-de-passe-oublie" [queryParams]="{ role: 'admin' }" class="oublie">
+        Mot de passe oublié ?
+      </a>
+
+      @if (erreur()) {
+        <div class="erreur" role="alert">{{ erreur() }}</div>
+      }
+
+      <button type="submit" class="login-button" [disabled]="chargement()">
+        {{ chargement() ? 'Connexion en cours...' : 'Se connecter' }}
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

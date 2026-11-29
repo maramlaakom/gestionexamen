@@ -1,0 +1,92 @@
+
+<div class="container">
+
+  <app-admin-tabs />
+
+  <a class="btn-ajouter" routerLink="/admin/ajouterenseignant">
+    + Ajouter un enseignant
+  </a>
+
+  <!-- Recherche -->
+  <div class="recherche">
+    <input
+      type="text"
+      placeholder="Rechercher par nom, prénom, email ou code enseignant..."
+      [value]="searchTerm()"
+      (input)="searchTerm.set($any($event.target).value)">
+  </div>
+
+  <!-- Sélection multiple -->
+  <div class="actions-selection">
+    <span>{{ selectedIds().length }} enseignant(s) sélectionné(s)</span>
+
+    <button
+      type="button"
+      class="btn-supprimer"
+      [disabled]="selectedIds().length === 0"
+      (click)="supprimerEnseignantsSelectionnes()">
+      Supprimer les enseignants sélectionnés
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              [checked]="tousSelectionnes()"
+              (change)="selectionnerTous($any($event.target).checked)">
+          </th>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Code enseignant</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let ens of enseignantsFiltres()">
+          <td>
+            <input
+              type="checkbox"
+              [checked]="estSelectionne(ens.id!)"
+              (change)="toggleSelection(ens.id!, $any($event.target).checked)">
+          </td>
+
+          <td>{{ ens.id }}</td>
+          <td>{{ ens.nom || 'Nom non renseigné' }}</td>
+          <td>{{ ens.prenom || 'Prénom non renseigné' }}</td>
+          <td>{{ ens.email || 'Email non renseigné' }}</td>
+          <td>{{ ens.codeEnseignant || 'Code non renseigné' }}</td>
+
+          <td>
+            <button
+              type="button"
+              class="btn-modifier"
+              [routerLink]="['/admin/modifierenseignant', ens.id]">
+              Modifier
+            </button>
+
+            <button
+              type="button"
+              class="btn-supprimer"
+              (click)="supprimerEnseignant(ens.id!)">
+              Supprimer
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="enseignantsFiltres().length === 0">
+          <td colspan="7" class="vide">
+            Aucun enseignant trouvé.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

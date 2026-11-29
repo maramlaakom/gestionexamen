@@ -1,0 +1,119 @@
+<div class="container">
+  <div class="form-card">
+
+    <h1>Ajouter un examen</h1>
+    <p>Choisissez la matière, la date et les classes : l'application propose l'heure, les groupes, les salles et les surveillants.</p>
+
+    <form (ngSubmit)="proposer()">
+
+      <div class="form-group">
+        <label for="nom">Nom de l'examen (facultatif)</label>
+        <input type="text" id="nom" name="nom" [(ngModel)]="nom" placeholder="nom examen">
+      </div>
+
+      <div class="row">
+        <div class="form-group">
+          <label for="matiere">Matière</label>
+          <select id="matiere" name="matiere" [(ngModel)]="matiereId" (ngModelChange)="proposition.set(null)">
+            <option [ngValue]="null" disabled>-- Choisir une matière --</option>
+            @for (m of matieres(); track m.id) {
+              <option [ngValue]="m.id">{{ m.nom }} ({{ m.semestre }})</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="dateExamen">Date</label>
+          <input type="date" id="dateExamen" name="dateExamen" [(ngModel)]="dateExamen" (ngModelChange)="proposition.set(null)">
+        </div>
+      </div>
+
+
+        <div class="form-group">
+          <label for="heureDebut">Heure début </label>
+          <input type="time" id="heureDebut" name="heureDebut" [(ngModel)]="heureDebut">
+        </div>
+     
+
+      <div class="form-group">
+        <label>Classes concernées (ex : cochez DSI 1, DSI 2 et DSI 3 pour le même examen)</label>
+        <div class="classes-grid">
+          @for (c of classes(); track c.id) {
+            <label class="classe-item">
+              <input type="checkbox" [checked]="estCochee(c.id)" (change)="basculerClasse(c.id)">
+              <span class="classe-nom">{{ c.nom }}</span>
+              <span class="classe-niveau">{{ c.niveau }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      @if (erreur()) {
+        <div class="erreur" style="background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;padding:12px 14px;border-radius:8px;margin-bottom:18px;">
+          {{ erreur() }}
+        </div>
+      }
+
+      <div class="buttons">
+        <button type="submit" [disabled]="chargement()">
+          {{ proposition() ? 'Proposer à nouveau' : 'Proposer un créneau' }}
+        </button>
+        <button type="button" routerLink="/admin/examens">Annuler</button>
+      </div>
+    </form>
+
+    @if (proposition()) {
+      <hr style="margin:28px 0;border:none;border-top:1px solid #e2e8f0;">
+      <h2 style="color:#1e90ff;font-size:20px;margin-bottom:12px;">Proposition</h2>
+
+      <div class="row">
+        <div class="form-group">
+          <label>Heure début</label>
+          <input type="time" name="hd" [(ngModel)]="heureDebutProp">
+        </div>
+        <div class="form-group">
+          <label>Heure fin</label>
+          <input type="time" name="hf" [(ngModel)]="heureFinProp">
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%;border-collapse:collapse;">
+          <thead>
+            <tr style="text-align:left;color:#334155;">
+              <th>Classe</th><th>Groupe</th><th>Étudiants</th><th>Salle</th><th>Surveillant</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (g of groupes; track $index) {
+              <tr style="border-top:1px solid #e2e8f0;">
+                <td>{{ g.classeNom }}</td>
+                <td>G{{ g.numero }}</td>
+                <td>{{ g.effectif }}</td>
+                <td>
+                  <select [ngModel]="g.salleId" [ngModelOptions]="{standalone: true}" (ngModelChange)="changerSalle(g, $event)">
+                    @for (s of salles(); track s.id) {
+                      <option [ngValue]="s.id">{{ s.nom }} ({{ s.capacite }})</option>
+                    }
+                  </select>
+                </td>
+                <td>
+                  <select [ngModel]="g.enseignantId" [ngModelOptions]="{standalone: true}" (ngModelChange)="changerEnseignant(g, $event)">
+                    @for (e of enseignants(); track e.id) {
+                      <option [ngValue]="e.id">{{ e.nom }} {{ e.prenom }}</option>
+                    }
+                  </select>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="buttons" style="margin-top:20px;">
+        <button type="button" (click)="enregistrer()" [disabled]="chargement()">Enregistrer l'examen</button>
+      </div>
+    }
+
+  </div>
+</div>

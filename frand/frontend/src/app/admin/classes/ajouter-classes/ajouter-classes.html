@@ -1,0 +1,70 @@
+
+<div class="container">
+  <div class="form-card">
+
+    <h1>Ajouter une classe</h1>
+    <p class="subtitle">Remplissez les informations de la classe</p>
+
+    <form (ngSubmit)="enregistrerClasse()">
+
+      <div class="form-group">
+        <label class="form-label" for="nom">
+          Nom de la classe <span class="required-star">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="nom"
+          name="nom"
+          class="form-control"
+          [(ngModel)]="classe.nom"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="dep">
+          Département <span class="required-star">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="dep"
+          name="departement"
+          class="form-control"
+          [(ngModel)]="classe.departement"
+          required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="niveau">
+          Niveau <span class="required-star">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="niveau"
+          name="niveau"
+          class="form-control"
+          [(ngModel)]="classe.niveau"
+          required>
+      </div>
+
+      <div class="buttons">
+
+        <button type="submit" class="btn-primary">
+          Ajouter
+        </button>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          routerLink="/admin/classes">
+          Annuler
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>

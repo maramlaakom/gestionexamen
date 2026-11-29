@@ -1,0 +1,41 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+export interface EnseignantSession {
+  id: number;
+  nom: string;
+  prenom: string;
+  email: string;
+  role: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EnseignantAuthService {
+
+  private api = 'http://localhost:8081/api/auth';
+  private cle = 'enseignant';
+
+  constructor(private http: HttpClient) {}
+
+  seConnecter(email: string, motDePasse: string): Observable<EnseignantSession> {
+    return this.http
+      .post<EnseignantSession>(`${this.api}/login/enseignant`, { email, motDePasse })
+      .pipe(tap(u => sessionStorage.setItem(this.cle, JSON.stringify(u))));
+  }
+
+  session(): EnseignantSession | null {
+    try {
+      const brut = sessionStorage.getItem(this.cle);
+      return brut ? JSON.parse(brut) as EnseignantSession : null;
+    } catch {
+      return null;
+    }
+  }
+
+  seDeconnecter(): void {
+    sessionStorage.removeItem(this.cle);
+  }
+}
