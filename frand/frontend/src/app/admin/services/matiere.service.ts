@@ -18,7 +18,7 @@ export interface Matiere {
 })
 export class MatiereService {
 
-  private apiUrl = 'http://localhost:8081/api/matieres';
+  private apiUrl = 'https://gestionexamenbackend.onrender.com/api/matieres';
 
   constructor(private http: HttpClient) {}
 
