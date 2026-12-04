@@ -1,0 +1,314 @@
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page.enseignant {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(200, 185, 238, 0.38), transparent 32%),
+    radial-gradient(circle at 88% 85%, rgba(184, 220, 213, 0.45), transparent 32%),
+    linear-gradient(135deg, #f7f8fc 0%, #eef1fb 50%, #f5f3fc 100%);
+}
+
+/* Cercles décoratifs */
+.page.enseignant::before,
+.page.enseignant::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page.enseignant::before {
+  width: 300px;
+  height: 300px;
+  top: -120px;
+  right: -80px;
+  background: rgba(169, 188, 235, 0.18);
+}
+
+.page.enseignant::after {
+  width: 230px;
+  height: 230px;
+  bottom: -100px;
+  left: -60px;
+  background: rgba(200, 185, 238, 0.22);
+}
+
+/* Carte principale */
+.page.enseignant .card {
+  width: 100%;
+  max-width: 460px;
+  padding: 42px 42px 38px;
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+  box-shadow:
+    0 22px 60px rgba(64, 76, 115, 0.12),
+    0 4px 14px rgba(64, 76, 115, 0.05);
+  animation: cardEnter 0.6s ease both;
+}
+
+/* Retour accueil */
+.page.enseignant .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 30px;
+  color: #71809f;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.page.enseignant .back-link:hover {
+  color: #6579b5;
+  transform: translateX(-4px);
+}
+
+/* Icône enseignant */
+.page.enseignant .badge {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 23px;
+  color: #667bb7;
+  background: linear-gradient(145deg, #e8edfa, #eee8fa);
+  box-shadow: 0 9px 22px rgba(112, 126, 180, 0.13);
+}
+
+.page.enseignant .badge svg {
+  width: 38px;
+  height: 38px;
+}
+
+/* Titre */
+.page.enseignant h1 {
+  margin: 0;
+  color: #344568;
+  text-align: center;
+  font-size: 27px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.page.enseignant .subtitle {
+  max-width: 320px;
+  margin: 12px auto 30px;
+  color: #8792aa;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Formulaire */
+.page.enseignant .form-group {
+  margin-bottom: 21px;
+}
+
+.page.enseignant label {
+  display: block;
+  margin-bottom: 9px;
+  color: #455575;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.page.enseignant input {
+  width: 100%;
+  height: 51px;
+  padding: 0 16px;
+  color: #344568;
+  font-family: inherit;
+  font-size: 14px;
+  background: #f8f9fd;
+  border: 1.5px solid #e7eaf3;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.page.enseignant input::placeholder {
+  color: #b1b9ca;
+}
+
+.page.enseignant input:hover {
+  border-color: #cbd4ed;
+  background: #fbfbff;
+}
+
+.page.enseignant input:focus {
+  border-color: #a9bceb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(169, 188, 235, 0.2);
+}
+
+/* Mot de passe oublié */
+.page.enseignant .oublie {
+  display: block;
+  width: fit-content;
+  margin: -5px 0 22px auto;
+  color: #788bc1;
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.page.enseignant .oublie:hover {
+  color: #596fae;
+  text-decoration: underline;
+}
+
+/* Création de compte */
+.page.enseignant .bas {
+  margin: 0 0 22px;
+  padding: 15px 12px;
+  color: #8993a9;
+  text-align: center;
+  font-size: 13px;
+  background: #f7f8fc;
+  border: 1px solid #edf0f7;
+  border-radius: 11px;
+}
+
+.page.enseignant .lien {
+  color: #7185bd;
+  font-weight: 750;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.page.enseignant .lien:hover {
+  color: #536ba8;
+  text-decoration: underline;
+}
+
+/* Message d'erreur */
+.page.enseignant .erreur {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  color: #b94e62;
+  font-size: 13px;
+  line-height: 1.5;
+  background: #fff1f3;
+  border: 1px solid #f5d4dc;
+  border-radius: 11px;
+}
+
+/* Bouton connexion */
+.page.enseignant .btn {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 20px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #8298cf, #9b91c9);
+  box-shadow: 0 9px 20px rgba(119, 132, 190, 0.25);
+  transition: all 0.25s ease;
+}
+
+.page.enseignant .btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 25px rgba(119, 132, 190, 0.32);
+  background: linear-gradient(110deg, #748bc4, #8d82bd);
+}
+
+.page.enseignant .btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.page.enseignant .btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Animation */
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 520px) {
+  .page.enseignant {
+    padding: 20px 14px;
+  }
+
+  .page.enseignant .card {
+    padding: 30px 23px;
+    border-radius: 21px;
+  }
+
+  .page.enseignant h1 {
+    font-size: 24px;
+  }
+
+  .page.enseignant .badge {
+    width: 68px;
+    height: 68px;
+  }
+}.password-container1 {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-container1 input {
+  width: 100%;
+  height: 51px;
+  padding: 0 45px 0 16px;
+  box-sizing: border-box;
+}
+
+.toggle-password1 {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 5px;
+  z-index: 10;
+}

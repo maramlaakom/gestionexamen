@@ -8,6 +8,7 @@ export interface Classe {
   nom: string;
   niveau: string;
   departement: string;
+  section?: string | null;
 }
 
 // DTO : classe + nombre réel d'étudiants

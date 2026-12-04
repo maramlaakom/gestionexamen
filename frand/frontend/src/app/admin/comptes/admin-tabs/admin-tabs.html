@@ -1,16 +1,5 @@
-<div class="tabs">
-  <a class="tab" routerLink="/admin/demandes" routerLinkActive="active">
-    Demandes Étudiants
-    <span class="badge">{{ nbDemandes() }}</span>
-  </a>
-
-  <a class="tab" routerLink="/admin/etudiants" routerLinkActive="active">
-    Étudiants Validés ({{ nbValides() }})
-  </a>
-
-  <a class="tab" routerLink="/admin/comptes" routerLinkActive="active">
-    Enseignants ({{ nbEnseignants() }})
-  </a>
-
-  
-</div>
+<nav class="onglets">
+  <a routerLink="/admin/demandes" routerLinkActive="actif">Demandes étudiants <span class="badge">{{ nbDemandes() }}</span></a>
+  <a routerLink="/admin/etudiants" routerLinkActive="actif">Étudiants validés ({{ nbValides() }})</a>
+  <a routerLink="/admin/comptes" routerLinkActive="actif">Enseignants ({{ nbEnseignants() }})</a>
+</nav>

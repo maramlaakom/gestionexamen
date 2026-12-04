@@ -1,0 +1,129 @@
+<div class="page enseignant">
+  <div class="card">
+
+    <a routerLink="/" class="back-link">← Retour à l'accueil</a>
+
+    <h1>Créer un compte enseignant</h1>
+
+    <p class="subtitle">
+      Le code d'accès vous est remis par l'administration.
+    </p>
+
+    @if (succes()) {
+
+      <p class="subtitle">
+        <strong>{{ succes() }}</strong>
+      </p>
+
+      <a class="btn" routerLink="/enseignant-login">Se connecter</a>
+
+    } @else {
+
+      <form (ngSubmit)="creer()">
+
+        <div class="form-group">
+          <label for="nom">Nom</label>
+          <input
+            id="nom"
+            name="nom"
+            [(ngModel)]="d.nom"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="prenom">Prénom</label>
+          <input
+            id="prenom"
+            name="prenom"
+            [(ngModel)]="d.prenom"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="d.email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+
+          <div class="password-container1">
+            <input
+              [type]="voirMotDePasse ? 'text' : 'password'"
+              id="password"
+              name="motDePasse"
+              placeholder="Entrez votre mot de passe"
+              [(ngModel)]="d.motDePasse"
+              minlength="6"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password1"
+              (click)="voirMotDePasse = !voirMotDePasse"
+              [attr.aria-label]="voirMotDePasse ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+            >
+              {{ voirMotDePasse ? '🙈' : '👁️' }}
+            </button>
+          </div>
+
+          <span class="hint">6 caractères minimum.</span>
+        </div>
+        <div class="form-group1">
+  <label for="confirmPassword">Confirmer le mot de passe</label>
+
+  <div class="password-container1">
+    <input
+      [type]="voirConfirmation ? 'text' : 'password'"
+      id="confirmPassword"
+      name="confirmPassword"
+      placeholder="Confirmez votre mot de passe"
+      [(ngModel)]="confirmationMotDePasse"
+      required
+    >
+
+    <button
+      type="button"
+      class="toggle-password1"
+      (click)="voirConfirmation = !voirConfirmation"
+    >
+      {{ voirConfirmation ? '🙈' : '👁️' }}
+    </button>
+  </div>
+</div>
+
+        <div class="form-group">
+          <label for="code">Code d'accès (administration)</label>
+          <input
+            id="code"
+            name="code"
+            placeholder="ENS-XXXXXXXX"
+            [(ngModel)]="d.code"
+            required
+          >
+        </div>
+
+        @if (erreur()) {
+          <div class="erreur" role="alert">
+            {{ erreur() }}
+          </div>
+        }
+
+        <button class="btn" type="submit" [disabled]="chargement()">
+          {{ chargement() ? 'Création…' : 'Créer mon compte' }}
+        </button>
+
+      </form>
+    }
+
+  </div>
+</div>

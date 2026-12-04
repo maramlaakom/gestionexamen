@@ -9,6 +9,7 @@ export interface ExamenEtudiant {
   dateExamen: string;
   heureDebut: string;
   heureFin: string;
+  classe: string;
   salle: string | null;
   place: number | null;
 }

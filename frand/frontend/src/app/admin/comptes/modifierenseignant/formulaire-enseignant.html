@@ -1,0 +1,27 @@
+<a class="retour" routerLink="/admin/comptes">← Retour aux comptes</a>
+<header class="titre"><div><h1>{{ id ? 'Modifier un enseignant' : 'Ajouter un enseignant' }}</h1>
+  <p>Informations du compte et classes enseignées</p></div></header>
+
+<form class="carte etroite" (ngSubmit)="enregistrer()">
+  <div class="grille">
+    <label class="champ">Nom<input name="nom" [(ngModel)]="enseignant.nom"></label>
+    <label class="champ">Prénom<input name="prenom" [(ngModel)]="enseignant.prenom"></label>
+  </div>
+  <label class="champ">Email<input name="email" type="email" [(ngModel)]="enseignant.email"></label>
+  <div class="grille">
+    <label class="champ">Mot de passe
+      <input name="mdp" type="password" autocomplete="new-password" [(ngModel)]="enseignant.motDePasse"
+             [placeholder]="id ? 'Laisser vide pour ne pas changer' : '6 caractères minimum'"></label>
+    <label class="champ">Code d'accès<input name="code" [(ngModel)]="enseignant.codeEnseignant"></label>
+  </div>
+  <fieldset><legend>Classes enseignées</legend>
+    <div class="choix">
+      @for (c of classes(); track c.id) {
+        <label><input type="checkbox" [checked]="choisies().includes(c.id)" (change)="basculer(c.id)">
+          {{ c.nom }} <small>{{ c.section || c.niveau }}</small></label>
+      } @empty { <span class="aide">Aucune classe.</span> }
+    </div>
+  </fieldset>
+  @if (erreur()) { <p class="alerte">{{ erreur() }}</p> }
+  <div class="barre"><a class="btn clair" routerLink="/admin/comptes">Annuler</a><button class="btn">Enregistrer</button></div>
+</form>

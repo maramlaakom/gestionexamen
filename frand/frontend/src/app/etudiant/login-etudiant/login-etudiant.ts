@@ -17,6 +17,7 @@ export class LoginEtudiant {
   motDePasse = '';
   erreur = signal('');
   chargement = signal(false);
+  voirMotDePasse = false;
 
   constructor(
     private auth: EtudiantAuthService,

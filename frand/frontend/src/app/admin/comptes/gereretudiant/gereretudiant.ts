@@ -12,7 +12,6 @@ import { gerercomptes, Etudiant } from '../../services/compte.service';
   standalone: true,
   imports: [CommonModule, RouterLink, AdminTabs],
   templateUrl: './gereretudiant.html',
-  styleUrl: './gereretudiant.css'
 })
 export class Gereretudiants implements OnInit {
 

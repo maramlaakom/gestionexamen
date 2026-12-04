@@ -1,68 +1,36 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { EtudiantAuthService, EtudiantSession } from '../Service/etudiant_auth';
+import { HttpClient } from '@angular/common/http';
+import { EtudiantAuthService } from '../Service/etudiant_auth';
 import { EspaceService, ExamenEtudiant } from '../../espace.service';
+import { API, dateFr, heure, messageErreur } from '../../core/auth';
 
 @Component({
   selector: 'app-espace-etudiant',
   standalone: true,
-  imports: [],
-  templateUrl: './espace-etudiant.html',
-  styleUrl: './espace-etudiant.css',
+  templateUrl: './espace-etudiant.html'
 })
 export class EspaceEtudiant implements OnInit {
+  private auth = inject(EtudiantAuthService);
+  private espace = inject(EspaceService);
+  private http = inject(HttpClient);
+  private router = inject(Router);
 
-  etudiant: EtudiantSession | null = null;
-
+  etudiant = this.auth.session();
+  onglet = signal(0);
   examens = signal<ExamenEtudiant[]>([]);
-  chargement = signal(true);
+  notes = signal<any[]>([]);
   erreur = signal('');
-
-  constructor(
-    private auth: EtudiantAuthService,
-    private espace: EspaceService,
-    private router: Router
-  ) {}
+  dateFr = dateFr;
+  heure = heure;
 
   ngOnInit(): void {
-    this.etudiant = this.auth.session();
-
-    if (!this.etudiant) {
-      this.router.navigate(['/etudiant-login']);
-      return;
-    }
-
-    // Le serveur renvoie uniquement MA salle et MA place pour chaque examen
-    this.espace.examensEtudiant(this.etudiant.id).subscribe({
-      next: (liste) => {
-        this.examens.set(liste);
-        this.chargement.set(false);
-      },
-      error: (erreur) => {
-        console.error(erreur);
-        this.chargement.set(false);
-        this.erreur.set(
-          'Impossible de charger vos examens. Vérifiez que le serveur est démarré.'
-        );
-      }
-    });
+    if (!this.etudiant) { this.router.navigate(['/etudiant-login']); return; }
+    const echec = (e: any) => this.erreur.set(messageErreur(e));
+    this.espace.examensEtudiant(this.etudiant.id).subscribe({ next: l => this.examens.set(l), error: echec });
+    this.http.get<any[]>(`${API}/espace/etudiant/${this.etudiant.id}/notes`).subscribe({ next: l => this.notes.set(l), error: echec });
   }
 
-  formaterDate(date: string): string {
-    return new Date(date + 'T00:00:00').toLocaleDateString('fr-FR', {
-      weekday: 'long',
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-  }
-
-  heure(h: string): string {
-    return (h ?? '').substring(0, 5);
-  }
-
-  seDeconnecter(): void {
-    this.auth.seDeconnecter();
-    this.router.navigate(['/etudiant-login']);
-  }
+  imprimer(): void { window.print(); }
+  seDeconnecter(): void { this.auth.seDeconnecter(); this.router.navigate(['/']); }
 }

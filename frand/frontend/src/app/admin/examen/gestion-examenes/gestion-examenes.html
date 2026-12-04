@@ -1,111 +1,18 @@
-
-<div class="container">
-
-  <h1>Liste des examens</h1>
-
-  <p>Nombre des examens : {{ examens().length }}</p>
-
-  <a routerLink="/admin/examens/ajouter">
-    + Ajouter un examen
-  </a>
-
-  <!-- Recherche -->
-<div class="recherche">
-  <input
-    type="text"
-    placeholder="Rechercher par examen, matière, classe, salle, surveillant ou date..."
-    [value]="searchTerm()"
-    (input)="searchTerm.set($any($event.target).value)">
-</div>
-
-  <div class="actions-selection">
-    <span>{{ selectedIds().length }} examen(s) sélectionné(s)</span>
-
-    <button
-      type="button"
-      class="btn-supprimer-multiple"
-      [disabled]="selectedIds().length === 0"
-      (click)="supprimerExamensSelectionnes()">
-      Supprimer les examens sélectionnés
-    </button>
-  </div>
-
- <div class="table-container">
-  <table>
-=      <thead>
-        <tr>
-          <th>
-            <input
-              type="checkbox"
-              [checked]="tousSelectionnes()"
-              (change)="selectionnerTous($any($event.target).checked)">
-          </th>
-          <th>ID</th>
-          <th>Nom</th>
-          <th>Matière</th>
-          <th>Classes</th>
-          <th>Groupes (salle · surveillant)</th>
-          <th>Date</th>
-          <th>Heure début</th>
-          <th>Heure fin</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr *ngFor="let e of examensFiltres()">
-          <td>
-            <input
-              type="checkbox"
-              [checked]="estSelectionne(e.id!)"
-              (change)="toggleSelection(e.id!, $any($event.target).checked)">
-          </td>
-
-          <td>{{ e.id }}</td>
-          <td>{{ e.nom || 'Nom non renseigné' }}</td>
-          <td>{{ e.matiereNom }}</td>
-
-          <td>
-            <span *ngFor="let c of e.classes; let last = last">
-              {{ c.nom }}{{ last ? '' : ', ' }}
-            </span>
-          </td>
-
-          <td>
-            <div *ngFor="let g of e.groupes">
-              {{ g.classeNom }} G{{ g.numero }} ({{ g.effectif }}) :
-              {{ g.salleNom }} · {{ g.enseignantNom }}
-            </div>
-          </td>
-
-          <td>{{ e.dateExamen }}</td>
-          <td>{{ e.heureDebut }}</td>
-          <td>{{ e.heureFin }}</td>
-
-          <td>
-            <button
-              type="button"
-              class="btn-modifier"
-              [routerLink]="['/admin/examens/modifier', e.id]">
-              Modifier
-            </button>
-
-            <button
-              type="button"
-              class="btn-supprimer"
-              (click)="supprimerExamen(e.id!)">
-              Supprimer
-            </button>
-          </td>
-        </tr>
-
-        <tr *ngIf="examensFiltres().length === 0">
-          <td colspan="10" class="vide">
-            Aucun examen trouvé.
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-</div>
+<header class="titre"><div><h1>Examens</h1><p>{{ examens().length }} examen(s) planifié(s)</p></div>
+  <a class="btn" routerLink="/admin/examens/ajouter">+ Ajouter des examens</a></header>
+<input class="recherche-champ" placeholder="Rechercher par matière, classe, salle, date…" (input)="recherche.set($any($event.target).value)">
+@for (e of filtres(); track e.id) {
+  <article class="carte">
+    <div class="titre"><div><h2>{{ e.matiereNom }}</h2>
+      <p>{{ dateFr(e.dateExamen) }} · {{ heure(e.heureDebut) }} – {{ heure(e.heureFin) }} · {{ e.niveau }} {{ e.section }}</p></div>
+      <div class="actions"><a class="btn petit" [routerLink]="['/admin/examens/modifier', e.id]">Modifier</a>
+        <button class="btn petit danger" (click)="supprimer(e)">Supprimer</button></div></div>
+    <div class="table-carte"><table>
+      <thead><tr><th>Classe</th><th>Salle</th><th>Surveillant</th><th>Étudiants placés</th></tr></thead>
+      <tbody>@for (l of e.classes; track l.classeId) {
+        <tr><td>{{ l.classeNom }}</td><td><span class="puce">{{ l.salleNom }}</span></td>
+          <td>@if (l.enseignantNom) { {{ l.enseignantNom }} } @else { <span class="puce rouge">à désigner</span> }</td><td>{{ l.effectif }}</td></tr>
+      }</tbody>
+    </table></div>
+  </article>
+} @empty { <p class="vide carte">Aucun examen.</p> }

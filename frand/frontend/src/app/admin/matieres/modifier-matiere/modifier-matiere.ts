@@ -1,85 +1,45 @@
-
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectorRef, Component, inject, OnInit, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ChangeDetectorRef } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { MatiereService, Matiere } from '../../services/matiere.service';
+import { ChoixFiliere, filiereComplete, filiereVide } from '../../../shared/referentiel';
+import { messageErreur } from '../../../core/auth';
 
+/** Même formulaire pour l'ajout (sans id) et la modification. */
 @Component({
   selector: 'app-modifier-matiere',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
-  templateUrl: './modifier-matiere.html',
-  styleUrl: './modifier-matiere.css'
+  imports: [FormsModule, RouterLink, ChoixFiliere],
+  templateUrl: './formulaire-matiere.html'
 })
 export class ModifierMatiere implements OnInit {
+  private service = inject(MatiereService);
+  private router = inject(Router);
+  private vue = inject(ChangeDetectorRef);
+  id = Number(inject(ActivatedRoute).snapshot.paramMap.get('id')) || 0;
 
-  id!: number;
-
-  matiere: Matiere = {
-    nom: '',
-    semestre: '',
-    cofficient: 1
-  };
-
-  constructor(
-    private matiereService: MatiereService,
-    private route: ActivatedRoute,
-    private router: Router,
-    private cdr: ChangeDetectorRef
-  ) {}
+  matiere: Matiere = { nom: '', semestre: 'Semestre 1', cofficient: 1 };
+  filiere = signal(filiereVide());
+  erreur = signal('');
 
   ngOnInit(): void {
-
-    this.id = Number(this.route.snapshot.paramMap.get('id'));
-
-    this.matiereService.afficherMatieres().subscribe({
-
-      next: (data) => {
-
-        const matiereTrouvee = data.find(m => m.id === this.id);
-
-        if (matiereTrouvee) {
-
-          this.matiere = { ...matiereTrouvee };
-
-          this.cdr.markForCheck();
-
-        } else {
-
-          alert('Matière introuvable');
-
-          this.router.navigate(['/admin/matieres']);
-        }
-      },
-
-      error: (erreur) => {
-
-        console.error(erreur);
-
-        alert('Erreur lors du chargement de la matière');
-      }
+    if (!this.id) return;
+    this.service.chercherMatiere(this.id).subscribe(m => {
+      this.matiere = m;
+      this.filiere.set({ departement: m.departement ?? '', niveau: m.niveau ?? '', section: m.section ?? '' });
+      this.vue.markForCheck();
     });
   }
 
-  modifierMatiere(): void {
-
-    this.matiereService.modifierMatiere(this.id, this.matiere).subscribe({
-
-      next: () => {
-
-        alert('Matière modifiée avec succès !');
-
-        this.router.navigate(['/admin/matieres']);
-      },
-
-      error: (erreur) => {
-
-        console.error(erreur);
-
-        alert('Erreur lors de la modification');
-      }
+  enregistrer(): void {
+    if (!this.matiere.nom.trim() || !filiereComplete(this.filiere())) {
+      this.erreur.set('Saisissez le nom et choisissez la filière.');
+      return;
+    }
+    const m = { ...this.matiere, ...this.filiere() };
+    (this.id ? this.service.modifierMatiere(this.id, m) : this.service.ajouterMatiere(m)).subscribe({
+      next: () => this.router.navigate(['/admin/matieres']),
+      error: e => this.erreur.set(messageErreur(e))
     });
   }
 }

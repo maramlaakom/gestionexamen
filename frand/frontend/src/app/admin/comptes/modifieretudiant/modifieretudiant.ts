@@ -1,4 +1,4 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, OnInit, signal, inject, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { gerercomptes, Etudiant, Classe } from '../../services/compte.service';
@@ -8,10 +8,10 @@ import { gerercomptes, Etudiant, Classe } from '../../services/compte.service';
   standalone: true,
   imports: [FormsModule, RouterLink],
   templateUrl: './modifieretudiant.html',
-  styleUrl: './modifieretudiant.css',
 })
 export class Modifieretudiant implements OnInit {
 
+  private vue = inject(ChangeDetectorRef);
   id!: number;
   classes = signal<Classe[]>([]);
   classeId: number | null = null;
@@ -44,6 +44,7 @@ export class Modifieretudiant implements OnInit {
       next: (data: Etudiant) => {
         this.etudiant = { ...data, motDePasse: '' };   // vide = mot de passe inchangé
         this.classeId = data.classe?.id ?? null;
+        this.vue.markForCheck();
       },
       error: (e) => {
         console.error(e);

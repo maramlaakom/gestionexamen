@@ -16,6 +16,7 @@ export class LoginEnseignant {
   motDePasse = '';
   erreur = signal('');
   chargement = signal(false);
+  voirMotDePasse = false;
 
   constructor(
     private auth: EnseignantAuthService,

@@ -7,7 +7,6 @@ import { gerercomptes, Etudiant } from '../../services/compte.service';
   standalone: true,
   imports: [AdminTabs],
   templateUrl: './demande-compte.html',
-  styleUrl: './demande-compte.css',
 })
 export class DemandeCompte implements OnInit {
 

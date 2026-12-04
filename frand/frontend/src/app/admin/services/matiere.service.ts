@@ -8,6 +8,9 @@ export interface Matiere {
   nom: string;
   semestre: string;
   cofficient: number;
+  departement?: string | null;
+  niveau?: string | null;
+  section?: string | null;
 }
 
 @Injectable({
@@ -25,6 +28,10 @@ export class MatiereService {
 
   ajouterMatiere(matiere: Matiere): Observable<Matiere> {
     return this.http.post<Matiere>(this.apiUrl, matiere);
+  }
+
+  chercherMatiere(id: number): Observable<Matiere> {
+    return this.http.get<Matiere>(`${this.apiUrl}/${id}`);
   }
 
   modifierMatiere(id: number, matiere: Matiere): Observable<Matiere> {

@@ -29,6 +29,8 @@ export class InscriptionEtudiant implements OnInit {
   erreur = signal('');
   succes = signal('');
   chargement = signal(false);
+  voirMotDePasse = false;
+  voirconMotDePasse = false;
 
   constructor(
     private auth: EtudiantAuthService,

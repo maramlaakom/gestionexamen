@@ -1,9 +1,9 @@
 
-<div class="container">
+<div class="bloc">
 
   <app-admin-tabs />
 
-  <a class="btn-ajouter" routerLink="/admin/ajouterenseignant">
+  <a class="btn" routerLink="/admin/ajouterenseignant">
     + Ajouter un enseignant
   </a>
 
@@ -22,14 +22,14 @@
 
     <button
       type="button"
-      class="btn-supprimer"
+      class="btn petit danger"
       [disabled]="selectedIds().length === 0"
       (click)="supprimerEnseignantsSelectionnes()">
       Supprimer les enseignants sélectionnés
     </button>
   </div>
 
-  <div class="table-container">
+  <div class="table-carte">
     <table>
       <thead>
         <tr>
@@ -43,7 +43,8 @@
           <th>Nom</th>
           <th>Prénom</th>
           <th>Email</th>
-          <th>Code enseignant</th>
+          <th>Code</th>
+          <th>Classes</th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -61,19 +62,20 @@
           <td>{{ ens.nom || 'Nom non renseigné' }}</td>
           <td>{{ ens.prenom || 'Prénom non renseigné' }}</td>
           <td>{{ ens.email || 'Email non renseigné' }}</td>
-          <td>{{ ens.codeEnseignant || 'Code non renseigné' }}</td>
+          <td>{{ ens.codeEnseignant || '-' }}</td>
+          <td>@for (c of ens.classes; track c.id) { <span class="puce">{{ c.nom }}</span> } @empty { - }</td>
 
-          <td>
+          <td class="actions">
             <button
               type="button"
-              class="btn-modifier"
+              class="btn petit"
               [routerLink]="['/admin/modifierenseignant', ens.id]">
               Modifier
             </button>
 
             <button
               type="button"
-              class="btn-supprimer"
+              class="btn petit danger"
               (click)="supprimerEnseignant(ens.id!)">
               Supprimer
             </button>
@@ -81,7 +83,7 @@
         </tr>
 
         <tr *ngIf="enseignantsFiltres().length === 0">
-          <td colspan="7" class="vide">
+          <td colspan="8" class="vide">
             Aucun enseignant trouvé.
           </td>
         </tr>

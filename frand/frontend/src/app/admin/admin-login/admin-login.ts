@@ -2,6 +2,7 @@ import { Component, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { ouvrirSession } from '../../core/auth';
 
 @Component({
   selector: 'app-admin-login',
@@ -16,6 +17,7 @@ export class AdminLogin {
   motDePasse: string = '';
   erreur = signal('');
   chargement = signal(false);
+  voirMotDePasse = false;
 
   constructor(
     private http: HttpClient,
@@ -41,6 +43,7 @@ export class AdminLogin {
       next: (response) => {
         this.chargement.set(false);
         if (response.role === 'ADMIN') {
+          ouvrirSession(response.token, 'ADMIN');
           this.router.navigate(['/admin/dashboard']);
         } else {
           this.erreur.set("Vous n'êtes pas un administrateur !");

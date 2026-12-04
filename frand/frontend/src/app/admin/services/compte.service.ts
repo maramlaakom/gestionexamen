@@ -10,6 +10,7 @@ export interface Enseignant {
   motDePasse?: string;
   role?: string;
   codeEnseignant: string;
+  classes?: Classe[];
 }
 
 export interface Classe {
@@ -17,6 +18,7 @@ export interface Classe {
   nom?: string;
   niveau?: string;
   departement?: string;
+  section?: string | null;
 }
 
 export interface Etudiant {

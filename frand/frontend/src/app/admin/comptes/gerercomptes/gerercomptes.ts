@@ -12,7 +12,6 @@ import { gerercomptes, Enseignant } from '../../services/compte.service';
   standalone: true,
   imports: [CommonModule, RouterLink, AdminTabs],
   templateUrl: './gerercomptes.html',
-  styleUrl: './gerercomptes.css'
 })
 export class Gerercomptes implements OnInit {
 
@@ -150,7 +149,7 @@ export class Gerercomptes implements OnInit {
 
         error: (erreur: any) => {
           console.error(erreur);
-          alert('Erreur lors de la suppression de cet enseignant');
+          alert(erreur?.error?.message || 'Erreur lors de la suppression de cet enseignant');
         }
 
       });

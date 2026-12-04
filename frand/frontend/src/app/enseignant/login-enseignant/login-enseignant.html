@@ -22,26 +22,33 @@
           required
         >
       </div>
+ <div class="password-container1">
+    <input
+      [type]="voirMotDePasse ? 'text' : 'password'"
+      id="password"
+      name="motDePasse"
+      placeholder="Entrez votre mot de passe"
+      [(ngModel)]="motDePasse"
+      required
+    >
 
-      <div class="form-group">
-        <label for="motDePasse">Mot de passe</label>
-        <input
-          type="password"
-          id="motDePasse"
-          name="motDePasse"
-          autocomplete="current-password"
-          placeholder="Votre mot de passe"
-          [(ngModel)]="motDePasse"
-          required
-        >
-      </div>
+    <button
+      type="button"
+      class="toggle-password1"
+      (click)="voirMotDePasse = !voirMotDePasse"
+      [attr.aria-label]="voirMotDePasse ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+    >
+      {{ voirMotDePasse ? '🙈' : '👁️' }}
+    </button>
+  </div>
+
 
       <a routerLink="/mot-de-passe-oublie" [queryParams]="{ role: 'enseignant' }" class="oublie">
         Mot de passe oublié ?
       </a>
          <p class="bas">
       Pas encore de compte ?
-      <a routerLink="/etudiant-inscription" class="lien">Créer mon compte</a>
+      <a routerLink="/enseignant-inscription" class="lien">Créer mon compte</a>
     </p>
 
       @if (erreur()) {

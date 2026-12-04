@@ -1,58 +1,87 @@
-<div class="page">
+<div class="espace">
+  <header class="bandeau">
+    <div><h1>Espace enseignant</h1>@if (enseignant) { <p>Bienvenue {{ enseignant.prenom }} {{ enseignant.nom }}</p> }</div>
+    <button class="btn clair" (click)="seDeconnecter()">Déconnexion</button>
+  </header>
+  <div class="corps">
+    <nav class="onglets">
+      @for (o of onglets; track o; let i = $index) { <button type="button" [class.actif]="onglet() === i" (click)="ouvrir(i)">{{ o }}</button> }
+    </nav>
+    @if (erreur()) { <p class="alerte">{{ erreur() }}</p> }
+    @if (succes()) { <p class="alerte ok">{{ succes() }}</p> }
 
-  <div class="entete">
-    <div>
-      <h1>Espace Enseignant</h1>
-
-      @if (enseignant) {
-        <p class="sous">Bienvenue {{ enseignant.prenom }} {{ enseignant.nom }}</p>
+    @switch (onglet()) {
+      @case (0) {
+        <div class="table-carte"><table>
+          <thead><tr><th>Date</th><th>Horaire</th><th>Salle</th><th>Classe</th><th>Matière</th><th>Étudiants</th></tr></thead>
+          <tbody>@for (s of surveillances(); track $index) {
+            <tr><td>{{ dateFr(s.dateExamen) }}</td><td>{{ heure(s.heureDebut) }} – {{ heure(s.heureFin) }}</td>
+              <td><span class="puce">{{ s.salle }}</span></td><td>{{ s.classe }}</td><td>{{ s.matiere }}</td><td>{{ s.effectif }}</td></tr>
+          } @empty { <tr><td colspan="6" class="vide">Aucune surveillance pour le moment.</td></tr> }</tbody>
+        </table></div>
       }
-    </div>
-
-    <button class="deconnexion" (click)="seDeconnecter()">Déconnexion</button>
-  </div>
-
-  <h2>Mes surveillances</h2>
-
-  @if (chargement()) {
-    <p class="info">Chargement de votre planning...</p>
-  } @else if (erreur()) {
-    <p class="erreur">{{ erreur() }}</p>
-  } @else {
-
-    <div class="table-container">
-      <table>
-        <thead>
-          <tr>
-            <th>Matière</th>
-            <th>Date</th>
-            <th>Heure début</th>
-            <th>Heure fin</th>
-            <th>Salle</th>
-            <th>Classe(s)</th>
-            <th>Étudiants</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          @for (s of surveillances(); track $index) {
-            <tr>
-              <td class="matiere">{{ s.matiere }}</td>
-              <td class="date">{{ formaterDate(s.dateExamen) }}</td>
-              <td>{{ heure(s.heureDebut) }}</td>
-              <td>{{ heure(s.heureFin) }}</td>
-              <td><span class="salle">{{ s.salle }}</span></td>
-              <td>{{ s.classe }}</td>
-              <td>{{ s.effectif ?? '-' }}</td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="7" class="vide">Aucune surveillance ne vous est affectée pour le moment.</td>
-            </tr>
+      @case (1) {
+        @for (c of classes(); track c.id) {
+          <article class="carte"><h2>{{ c.nom }} <small>{{ c.niveau }} {{ c.section }} · {{ c.etudiants.length }} étudiant(s)</small></h2>
+            <div class="table-carte"><table>
+              <thead><tr><th>N° inscription</th><th>Nom</th><th>Prénom</th><th>Email</th></tr></thead>
+              <tbody>@for (e of c.etudiants; track e.id) {
+                <tr><td>{{ e.numeroInscription }}</td><td>{{ e.nom }}</td><td>{{ e.prenom }}</td><td>{{ e.email }}</td></tr>
+              } @empty { <tr><td colspan="4" class="vide">Aucun étudiant validé.</td></tr> }</tbody>
+            </table></div>
+          </article>
+        } @empty { <p class="vide carte">Aucune classe ne vous est affectée. Contactez l'administration.</p> }
+      }
+      @default {
+        @if (onglet() === 2 || onglet() === 3) {
+          <div class="carte"><div class="grille trois">
+            <label class="champ">Classe<select (change)="choisirClasse($any($event.target).value)">
+              <option value="0">Choisir…</option>@for (c of classes(); track c.id) { <option [value]="c.id">{{ c.nom }}</option> }</select></label>
+            <label class="champ">Matière<select (change)="choisirMatiere($any($event.target).value)">
+              <option value="0">Choisir…</option>@for (m of classe()?.matieres; track m.id) { <option [value]="m.id">{{ m.nom }}</option> }</select></label>
+            <label class="champ">Type<select (change)="choisirType($any($event.target).value)">
+              @for (t of ['DS', 'TP', 'EXAMEN']; track t) { <option [value]="t" [selected]="t === type()">{{ t }}</option> }</select></label>
+          </div></div>
+        }
+        @if (onglet() === 2) {
+          <div class="carte">
+            <label class="champ">Titre<input #titre></label>
+            <label class="champ">Consignes pour l'impression<input #com placeholder="Ex : recto verso"></label>
+            <label class="champ">Sujet (PDF, 10 Mo max)<input #pdf type="file" accept="application/pdf" (change)="fichier = pdf.files?.[0] ?? null"></label>
+            <div class="barre"><button class="btn" [disabled]="envoi()" (click)="envoyerDevoir(titre, com, pdf)">Envoyer à l'administration</button></div>
+          </div>
+          <div class="table-carte"><table>
+            <thead><tr><th>Titre</th><th>Classe</th><th>Matière</th><th>Envoyé le</th><th>État</th></tr></thead>
+            <tbody>@for (d of devoirs(); track d.id) {
+              <tr><td>{{ d.titre }}</td><td>{{ d.classe }}</td><td>{{ d.matiere }}</td><td>{{ dateFr(d.dateEnvoi) }}</td>
+                <td><span class="puce" [class.vert]="d.statut === 'IMPRIME'">{{ d.statut === 'IMPRIME' ? 'imprimé' : 'envoyé' }}</span></td></tr>
+            } @empty { <tr><td colspan="5" class="vide">Aucun devoir envoyé.</td></tr> }</tbody>
+          </table></div>
+        }
+        @if (onglet() === 3 && feuille().length) {
+          <div class="table-carte"><table>
+            <thead><tr><th>N° inscription</th><th>Étudiant</th><th>Note / 20</th></tr></thead>
+            <tbody>@for (n of feuille(); track n.etudiantId) {
+              <tr><td>{{ n.numeroInscription }}</td><td>{{ n.nom }} {{ n.prenom }}</td>
+                <td><input class="note" type="number" min="0" max="20" step="0.25" [value]="n.valeur ?? ''" (input)="noter(n.etudiantId, $any($event.target).value)"></td></tr>
+            }</tbody>
+          </table></div>
+          <div class="barre"><button class="btn" (click)="publier()">Publier les notes</button></div>
+        }
+        @if (onglet() === 4) {
+          <div class="carte">
+            <label class="champ">Type<select #t (change)="typeMessage.set(t.value)"><option value="INDISPONIBILITE">Je ne peux pas surveiller un jour</option><option value="MESSAGE">Autre message</option></select></label>
+            <label class="champ" [hidden]="typeMessage() !== 'INDISPONIBILITE'">Jour concerné<input #d type="date" [min]="aujourdhui"></label>
+            <label class="champ">Message<textarea #m rows="4" maxlength="1000"></textarea></label>
+            <div class="barre"><button class="btn" (click)="demander(t.value, d, m)">Envoyer</button></div>
+          </div>
+          @for (x of demandes(); track x.id) {
+            <article class="carte"><div class="titre"><p>{{ x.type === 'INDISPONIBILITE' ? 'Indisponibilité du ' + dateFr(x.dateConcernee) : 'Message' }}</p>
+              <span class="puce" [class.vert]="x.statut === 'ACCEPTEE'" [class.rouge]="x.statut === 'REFUSEE'">{{ x.statut.replace('_', ' ').toLowerCase() }}</span></div>
+              <p>{{ x.message }}</p>@if (x.reponse) { <p class="aide">Réponse : {{ x.reponse }}</p> }</article>
           }
-        </tbody>
-      </table>
-    </div>
-  }
-
+        }
+      }
+    }
+  </div>
 </div>

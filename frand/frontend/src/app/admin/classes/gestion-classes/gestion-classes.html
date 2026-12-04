@@ -1,109 +1,12 @@
-
-<div class="container">
-
-  <h1>Liste des classes</h1>
-
-  <p>Nombre de classes : {{ classes().length }}</p>
-
-  <a routerLink="/admin/classes/ajouter">
-    + Ajouter une classe
-  </a>
-
-  <!-- Recherche -->
-  <div class="recherche">
-    <input
-      type="text"
-      placeholder="Rechercher par nom, niveau ou département..."
-      [value]="searchTerm()"
-      (input)="searchTerm.set($any($event.target).value)"
-    />
-  </div>
-
-  <!-- Suppression multiple -->
-  <div class="actions-selection">
-
-    <span>
-      {{ selectedIds().length }} classe(s) sélectionnée(s)
-    </span>
-
-    <button
-      type="button"
-      (click)="supprimerClassesSelectionnees()"
-      [disabled]="selectedIds().length === 0">
-      Supprimer la sélection
-    </button>
-
-  </div>
-
-  <table>
-
-    <thead>
-      <tr>
-        <th>
-          <input
-            type="checkbox"
-            [checked]="toutesSelectionnees()"
-            (change)="selectionnerToutes($any($event.target).checked)"
-          />
-        </th>
-        <th>ID</th>
-        <th>Nom de la classe</th>
-        <th>Niveau</th>
-        <th>Département</th>
-        <th>Nombre d'étudiants</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-
-    <tbody>
-
-      <tr *ngFor="let c of filteredClasses()">
-
-        <td>
-          <input
-            type="checkbox"
-            [checked]="estSelectionnee(c.classe.id!)"
-            (change)="toggleSelection(c.classe.id!, $any($event.target).checked)"
-          />
-        </td>
-
-        <td>{{ c.classe.id }}</td>
-
-        <td>{{ c.classe.nom || 'Nom non renseigné' }}</td>
-
-        <td>{{ c.classe.niveau || 'Niveau non renseigné' }}</td>
-
-        <td>{{ c.classe.departement || 'Département non renseigné' }}</td>
-
-        <td>{{ c.nombreEtudiants }}</td>
-
-        <td>
-
-          <button
-            type="button"
-            (click)="supprimerClasse(c.classe.id!)">
-            Supprimer
-          </button>
-
-          <button
-            type="button"
-              class="btn-modifier"
-            [routerLink]="['/admin/classes/modifier', c.classe.id]">
-            Modifier
-          </button>
-
-        </td>
-
-      </tr>
-
-      <tr *ngIf="filteredClasses().length === 0">
-        <td colspan="7">
-          Aucune classe trouvée.
-        </td>
-      </tr>
-
-    </tbody>
-
-  </table>
-
-</div>
+<header class="titre"><div><h1>Classes</h1><p>{{ classes().length }} classe(s)</p></div>
+  <a class="btn" routerLink="/admin/classes/ajouter">+ Ajouter une classe</a></header>
+<input class="recherche-champ" placeholder="Rechercher…" (input)="recherche.set($any($event.target).value)">
+<div class="table-carte"><table>
+  <thead><tr><th>Classe</th><th>Département</th><th>Niveau</th><th>Section</th><th>Étudiants</th></tr></thead>
+  <tbody>
+    @for (x of filtrees(); track x.classe.id) {
+      <tr><td><strong>{{ x.classe.nom }}</strong></td><td>{{ x.classe.departement }}</td><td>{{ x.classe.niveau }}</td>
+        <td>{{ x.classe.section || '—' }}</td><td><span class="puce">{{ x.nombreEtudiants }}</span></td></tr>
+    } @empty { <tr><td colspan="5" class="vide">Aucune classe.</td></tr> }
+  </tbody>
+</table></div>

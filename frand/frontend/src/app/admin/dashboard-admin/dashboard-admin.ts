@@ -1,48 +1,29 @@
-
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { forkJoin } from 'rxjs';
+import { API } from '../../core/auth';
 
 @Component({
   selector: 'app-dashboard-admin',
   standalone: true,
-  imports: [CommonModule, RouterLink],
-  templateUrl: './dashboard-admin.html',
-  styleUrl: './dashboard-admin.css'
+  imports: [RouterLink],
+  templateUrl: './dashboard-admin.html'
 })
-export class DashboardAdmin {
+export class DashboardAdmin implements OnInit {
+  private http = inject(HttpClient);
+  cartes = signal<{ titre: string; valeur: number; lien: string }[]>([]);
 
-  nomAdmin = 'Admin';
-  prenomAdmin = 'Principal';
-
-
-  totalEtudiants = 0;
-  totalEnseignants = 0;
-  totalExamens = 0;
-  totalClasses = 0;
-  demandesAttente = 0;
-
-  dateActuelle = new Date();
-
-  actions = [
-    {
-      titre: 'Gestion des classes',
-      description: 'Consulter et gérer les classes',
-      lien: '/admin/classes',
-     
-    },
-    {
-      titre: 'Gestion des examens',
-      description: 'Consulter et gérer les examens',
-      lien: '/admin/examens',
-    
-    },
-    {
-      titre: 'Gestion des matières',
-      description: 'Consulter et gérer les matières',
-      lien: '/admin/matieres',
-     
-    }
-  ];
-
+  ngOnInit(): void {
+    const l = (u: string) => this.http.get<any[]>(`${API}/${u}`);
+    forkJoin([l('etudiants/valides'), l('enseignants'), l('examens'), l('etudiants/demandes'), l('devoirs'), l('demandes-enseignants')])
+      .subscribe(([e, p, x, d, v, m]) => this.cartes.set([
+        { titre: 'Étudiants validés', valeur: e.length, lien: '/admin/etudiants' },
+        { titre: 'Enseignants', valeur: p.length, lien: '/admin/comptes' },
+        { titre: 'Examens planifiés', valeur: x.length, lien: '/admin/examens' },
+        { titre: 'Inscriptions en attente', valeur: d.length, lien: '/admin/demandes' },
+        { titre: 'Devoirs à imprimer', valeur: v.filter(y => y.statut === 'ENVOYE').length, lien: '/admin/devoirs' },
+        { titre: 'Messages non traités', valeur: m.filter(y => y.statut === 'EN_ATTENTE').length, lien: '/admin/messages' }
+      ]));
+  }
 }

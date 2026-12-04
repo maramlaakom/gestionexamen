@@ -8,7 +8,6 @@ import { gerercomptes, Etudiant, Classe } from '../../services/compte.service';
   standalone: true,
   imports: [FormsModule, RouterLink],
   templateUrl: './ajouteretudiant.html',
-  styleUrl: './ajouteretudiant.css',
 })
 export class Ajouteretudiant implements OnInit {
 

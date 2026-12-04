@@ -1,9 +1,9 @@
 
-<div class="container">
+<div class="bloc">
 
   <app-admin-tabs />
 
-  <a class="btn-ajouter" routerLink="/admin/ajouteretudiant">
+  <a class="btn" routerLink="/admin/ajouteretudiant">
     + Ajouter un étudiant
   </a>
 
@@ -22,14 +22,14 @@
 
     <button
       type="button"
-      class="btn-supprimer"
+      class="btn petit danger"
       [disabled]="selectedIds().length === 0"
       (click)="supprimerEtudiantsSelectionnes()">
       Supprimer les étudiants sélectionnés
     </button>
   </div>
 
-  <div class="table-container">
+  <div class="table-carte">
     <table>
       <thead>
         <tr>
@@ -68,14 +68,14 @@
           <td>
             <button
               type="button"
-              class="btn-modifier"
+              class="btn petit"
               [routerLink]="['/admin/modifieretudiant', etu.id]">
               Modifier
             </button>
 
             <button
               type="button"
-              class="btn-supprimer"
+              class="btn petit danger"
               (click)="supprimerEtudiant(etu.id!)">
               Supprimer
             </button>

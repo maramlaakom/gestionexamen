@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { ouvrirSession, fermerSession } from '../../core/auth';
 
 export interface EtudiantSession {
   id: number;
@@ -36,7 +37,10 @@ export class EtudiantAuthService {
   seConnecter(email: string, motDePasse: string): Observable<EtudiantSession> {
     return this.http
       .post<EtudiantSession>(`${this.api}/login/etudiant`, { email, motDePasse })
-      .pipe(tap(u => sessionStorage.setItem(this.cle, JSON.stringify(u))));
+      .pipe(tap((u: any) => {
+        ouvrirSession(u.token, 'ETUDIANT');
+        sessionStorage.setItem(this.cle, JSON.stringify(u));
+      }));
   }
 
   sinscrire(donnees: InscriptionEtudiant): Observable<{ message: string }> {
@@ -53,6 +57,7 @@ export class EtudiantAuthService {
   }
 
   seDeconnecter(): void {
-    sessionStorage.removeItem(this.cle);
+    this.http.post(`${this.api}/deconnexion`, {}).subscribe({ error: () => {} });
+    queueMicrotask(fermerSession);
   }
 }

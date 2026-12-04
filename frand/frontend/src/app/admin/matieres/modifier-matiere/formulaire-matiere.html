@@ -1,0 +1,13 @@
+<a class="retour" routerLink="/admin/matieres">← Retour aux matières</a>
+<header class="titre"><h1>{{ id ? 'Modifier la matière' : 'Ajouter une matière' }}</h1></header>
+<form class="carte etroite" (ngSubmit)="enregistrer()">
+  <app-filiere [(valeur)]="filiere" />
+  <label class="champ">Nom de la matière<input name="nom" [(ngModel)]="matiere.nom"></label>
+  <div class="grille">
+    <label class="champ">Semestre<select name="semestre" [(ngModel)]="matiere.semestre">
+      <option>Semestre 1</option><option>Semestre 2</option></select></label>
+    <label class="champ">Coefficient<input name="coef" type="number" min="1" [(ngModel)]="matiere.cofficient"></label>
+  </div>
+  @if (erreur()) { <p class="alerte">{{ erreur() }}</p> }
+  <div class="barre"><a class="btn clair" routerLink="/admin/matieres">Annuler</a><button class="btn">Enregistrer</button></div>
+</form>

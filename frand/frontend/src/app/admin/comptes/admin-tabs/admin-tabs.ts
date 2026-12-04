@@ -8,7 +8,6 @@ import { gerercomptes } from '../../services/compte.service';
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './admin-tabs.html',
-  styleUrl: './admin-tabs.css'
 })
 export class AdminTabs implements OnInit {
 

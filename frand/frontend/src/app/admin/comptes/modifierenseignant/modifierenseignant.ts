@@ -1,64 +1,52 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, OnInit, signal, ChangeDetectorRef } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router,  } from '@angular/router';
+import { gerercomptes, Enseignant, Classe } from '../../services/compte.service';
+import { messageErreur } from '../../../core/auth';
 
-import { gerercomptes, Enseignant } from '../../services/compte.service';
-
+/** Même formulaire pour l'ajout (sans id) et la modification. */
 @Component({
   selector: 'app-modifierenseignant',
   standalone: true,
-  imports: [CommonModule, FormsModule, ],
-  templateUrl: './modifierenseignant.html',
-  styleUrl: './modifierenseignant.css'
+  imports: [FormsModule, RouterLink],
+  templateUrl: './formulaire-enseignant.html'
 })
 export class Modifierenseignant implements OnInit {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+  private service = inject(gerercomptes);
+  private vue = inject(ChangeDetectorRef);
 
-  id!: number;
-
-  enseignant: Enseignant = {
-    nom: '',
-    prenom: '',
-    email: '',
-    motDePasse: '',
-    codeEnseignant: ''
-  };
-
-  constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private compteService: gerercomptes
-  ) {}
+  id = Number(this.route.snapshot.paramMap.get('id')) || 0;
+  enseignant: Enseignant = { nom: '', prenom: '', email: '', motDePasse: '', codeEnseignant: '' };
+  classes = signal<Classe[]>([]);
+  choisies = signal<number[]>([]);
+  erreur = signal('');
 
   ngOnInit(): void {
-
-    this.id = Number(this.route.snapshot.paramMap.get('id'));
-
-    this.compteService.chercherEnseignant(this.id).subscribe({
-      next: (data: Enseignant) => {
-        this.enseignant = {
-          ...data,
-          motDePasse: ''
-        };
-      },
-      error: (erreur: any) => {
-        console.error('Erreur:', erreur);
-        alert('Erreur lors du chargement de l’enseignant');
-      }
-    });
+    this.service.afficherClasses().subscribe(c => this.classes.set(c));
+    if (this.id) {
+      this.service.chercherEnseignant(this.id).subscribe({
+        next: e => {
+          this.enseignant = { ...e, motDePasse: '' };
+          this.choisies.set((e.classes ?? []).map(c => c.id));
+          this.vue.markForCheck();
+        },
+        error: e => this.erreur.set(messageErreur(e))
+      });
+    }
   }
 
-  modifierEnseignant(): void {
+  basculer(id: number): void {
+    this.choisies.update(l => l.includes(id) ? l.filter(x => x !== id) : [...l, id]);
+  }
 
-    this.compteService.modifierEnseignant(this.id, this.enseignant).subscribe({
-      next: () => {
-        alert('Enseignant modifié avec succès !');
-        this.router.navigate(['/admin/comptes']);
-      },
-      error: (erreur: any) => {
-        console.error(erreur);
-        alert('Erreur lors de la modification de l’enseignant');
-      }
+  enregistrer(): void {
+    const donnees = { ...this.enseignant, classes: this.choisies().map(id => ({ id })) };
+    const appel = this.id ? this.service.modifierEnseignant(this.id, donnees) : this.service.ajouterEnseignant(donnees);
+    appel.subscribe({
+      next: () => this.router.navigate(['/admin/comptes']),
+      error: e => this.erreur.set(messageErreur(e, 'Enregistrement impossible'))
     });
   }
 }

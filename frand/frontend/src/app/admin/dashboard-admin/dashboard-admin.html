@@ -1,57 +1,7 @@
-<div class="dashboard-layout">
-
-  
-    <main class="main-content">
-
-    <header class="admin-header">
-      <div>
-        <h2>Bienvenue {{ nomAdmin }} {{ prenomAdmin }}</h2>
-        <p>Tableau de bord administrateur</p>
-      </div>
-
-      <div class="admin-date">
-        {{ dateActuelle | date:'dd/MM/yyyy' }}
-      </div>
-    </header>
-
-    <h1>Tableau de bord</h1>
-
-
-    <div class="stat-grid">
-
-      <div class="stat-card">
-        <h3> Étudiants</h3>
-        <p>{{ totalEtudiants }}</p>
-      </div>
-
-      <div class="stat-card">
-        <h3> Enseignants</h3>
-        <p>{{ totalEnseignants }}</p>
-      </div>
-
-      <div class="stat-card">
-        <h3> Examens</h3>
-        <p>{{ totalExamens }}</p>
-      </div>
-
-      <div class="stat-card">
-        <h3> Classes</h3>
-        <p>{{ totalClasses }}</p>
-      </div>
-
-    </div>
-
-    <div class="pending-card">
-      <h2>Demandes d'inscription en attente</h2>
-      <p>{{ demandesAttente }} demande(s) à traiter</p>
-
-      <a routerLink="#">
-        Consulter les demandes
-      </a>
-    </div>
-
-   
-
-  </main>
-
+<header class="titre"><div><h1>Tableau de bord</h1><p>Vue d'ensemble de la session d'examens</p></div>
+  <a class="btn" routerLink="/admin/examens/ajouter">+ Planifier des examens</a></header>
+<div class="stats">
+  @for (c of cartes(); track c.titre) {
+    <a class="stat" [routerLink]="c.lien"><strong>{{ c.valeur }}</strong><span>{{ c.titre }}</span></a>
+  }
 </div>
