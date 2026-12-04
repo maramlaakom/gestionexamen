@@ -11,12 +11,7 @@ import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.Map;
 
-/**
- * Contrôle d'accès de l'API :
- *  - /api/auth/**, /api/referentiel et la liste des classes : publics ;
- *  - /api/espace/etudiant/{id}/** et /api/espace/enseignant/{id}/** : la personne elle-même (ou l'admin) ;
- *  - tout le reste : administrateur.
- */
+
 @Configuration
 public class AccesInterceptor implements WebMvcConfigurer, HandlerInterceptor {
 
