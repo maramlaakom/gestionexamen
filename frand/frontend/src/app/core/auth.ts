@@ -3,7 +3,7 @@ import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
 import { CanActivateFn, Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
 
-export const API = 'http://localhost:8081/api';
+export const API = 'http://gestionexamenbackend.onrender.com/api';
 export type Role = 'ADMIN' | 'ENSEIGNANT' | 'ETUDIANT';
 
 export function ouvrirSession(token: string, role: Role): void {

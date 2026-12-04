@@ -16,7 +16,7 @@ export interface EnseignantSession {
 })
 export class EnseignantAuthService {
 
-  private api = 'http://localhost:8081/api/auth';
+  private api = 'http://gestionexamenbackend.onrender.com/api/auth';
   private cle = 'enseignant';
 
   constructor(private http: HttpClient) {}
