@@ -29,7 +29,7 @@ export interface InscriptionEtudiant {
 })
 export class EtudiantAuthService {
 
-  private api = 'http://gestionexamenbackend.onrender.com/api/auth';
+  private api = 'http://localhost:8081/api/auth';
   private cle = 'etudiant';
 
   constructor(private http: HttpClient) {}

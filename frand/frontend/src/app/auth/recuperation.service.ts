@@ -20,7 +20,7 @@ export function roleValide(valeur: string | null): RoleEspace {
 })
 export class RecuperationService {
 
-  private api = 'http://gestionexamenbackend.onrender.com/api/auth';
+  private api = 'http://localhost:8081/api/auth';
 
   constructor(private http: HttpClient) {}
 

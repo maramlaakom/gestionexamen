@@ -38,9 +38,9 @@ export interface Etudiant {
 })
 export class gerercomptes {
 
-  private apiUrl = 'http://gestionexamenbackend.onrender.com/api/enseignants';
-  private apiEtudiants = 'http://gestionexamenbackend.onrender.com/api/etudiants';
-  private apiClasses = 'http://gestionexamenbackend.onrender.com/api/classes';
+  private apiUrl = 'http://localhost:8081/api/enseignants';
+  private apiEtudiants = 'http://localhost:8081/api/etudiants';
+  private apiClasses = 'http://localhost:8081/api/classes';
 
   constructor(private http: HttpClient) {}
 

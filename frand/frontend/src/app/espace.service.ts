@@ -31,7 +31,7 @@ export interface Surveillance {
 })
 export class EspaceService {
 
-  private api = 'http://gestionexamenbackend.onrender.com/api/espace';
+  private api = 'http://localhost:8081/api/espace';
 
   constructor(private http: HttpClient) {}
 

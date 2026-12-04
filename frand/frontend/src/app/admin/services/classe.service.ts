@@ -22,7 +22,7 @@ export interface ClasseEffectifDTO {
 })
 export class ClasseService {
 
-  private apiUrl = 'http://gestionexamenbackend.onrender.com/api/classes';
+  private apiUrl = 'http://localhost:8081/api/classes';
 
   constructor(private http: HttpClient) {}
 

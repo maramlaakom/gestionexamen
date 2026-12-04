@@ -1,35 +1,15 @@
-
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { SalleService, Salle } from '../../services/salle.service';
 
 @Component({
-  selector: 'app-gestion-salles',
+  selector: 'app-gestionsalles',
   standalone: true,
   templateUrl: './gestionsalles.html'
 })
-export class GestionSalles {
-
-  private salleService = inject(SalleService);
-
+export class GestionSalles implements OnInit {
+  private service = inject(SalleService);
   salles = signal<Salle[]>([]);
   recherche = signal('');
-
-  filtrees = computed(() => {
-    const terme = this.recherche().toLowerCase();
-
-    return this.salles().filter(s =>
-      s.nom.toLowerCase().includes(terme)
-    );
-  });
-
-  constructor() {
-    this.salleService.afficherSalles().subscribe({
-      next: (data) => {
-        this.salles.set(data);
-      },
-      error: (err) => {
-        console.error('Erreur chargement salles', err);
-      }
-    });
-  }
+  filtrees = computed(() => this.salles().filter(s => (s.nom ?? '').toLowerCase().includes(this.recherche().toLowerCase())));
+  ngOnInit(): void { this.service.afficherSalles().subscribe(s => this.salles.set(s)); }
 }

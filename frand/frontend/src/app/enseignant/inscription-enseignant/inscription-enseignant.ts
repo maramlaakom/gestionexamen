@@ -17,9 +17,6 @@ export class InscriptionEnseignant {
   erreur = signal('');
   succes = signal('');
   chargement = signal(false);
-  voirMotDePasse = false;
- voirConfirmation = false;
-confirmationMotDePasse = '';
 
   creer(): void {
     this.erreur.set('');
@@ -33,5 +30,4 @@ confirmationMotDePasse = '';
       error: e => { this.chargement.set(false); this.erreur.set(messageErreur(e)); }
     });
   }
-  
 }
