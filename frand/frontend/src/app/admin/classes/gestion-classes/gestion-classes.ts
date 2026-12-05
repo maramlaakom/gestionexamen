@@ -14,7 +14,7 @@ export class GestionClasses implements OnInit {
   recherche = signal('');
   filtrees = computed(() => {
     const r = this.recherche().toLowerCase();
-    return this.classes().filter(x => [x.classe.nom, x.classe.departement, x.classe.niveau, x.classe.section]
+    return this.classes().filter(x => x.nombreEtudiants > 0).filter(x => [x.classe.nom, x.classe.departement, x.classe.niveau, x.classe.section]
       .join(' ').toLowerCase().includes(r));
   });
   ngOnInit(): void { this.service.afficherClassesAvecEffectif().subscribe(c => this.classes.set(c)); }
